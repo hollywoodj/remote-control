@@ -15,7 +15,7 @@ const {
 } = require('./core');
 const { LocalSendService } = require('./localsend');
 
-const APP_TITLE = 'Pi Control';
+const APP_TITLE = 'Remote Control';
 const INDEX_PATH = path.join(__dirname, 'index.html');
 const INDEX_URL = pathToFileURL(INDEX_PATH).href;
 let mainWindow;
@@ -37,7 +37,7 @@ function loadSettings() {
 function withRuntimeDefaults(settings) {
   return {
     ...settings,
-    localSendInbox: settings.localSendInbox || path.join(app.getPath('downloads'), 'Pi Control')
+    localSendInbox: settings.localSendInbox || path.join(app.getPath('downloads'), 'Remote Control')
   };
 }
 
@@ -165,7 +165,7 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#070a0c',
     title: APP_TITLE,
-    icon: path.join(__dirname, 'assets', 'pi-control.png'),
+    icon: path.join(__dirname, 'assets', 'remote-control.png'),
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
@@ -284,7 +284,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(() => {
-    app.setAppUserModelId('dev.james.picontrol');
+    app.setAppUserModelId('dev.james.remotecontrol');
     createWindow();
     applyLocalSendSettings().catch((error) => emitLocalSend({ type: 'error', message: error.message }));
   });

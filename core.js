@@ -112,7 +112,7 @@ function remoteCommand(action, rawSettings) {
   if (!ACTIONS.has(action)) throw new Error(`Unknown Pi action: ${action}`);
   const settings = normalizeSettings(rawSettings);
   const streamDir = '/home/' + settings.username + '/mjpg-streamer/mjpg-streamer-experimental';
-  const runtimeDir = '/home/' + settings.username + '/.local/state/pi-control';
+  const runtimeDir = '/home/' + settings.username + '/.local/state/remote-control';
   const loopbackStream = `http://127.0.0.1:${settings.streamPort}/?action=stream`;
 
   switch (action) {
@@ -126,14 +126,14 @@ function remoteCommand(action, rawSettings) {
         "if pgrep -x gst-launch-1.0 >/dev/null || pgrep -x cvlc >/dev/null; then printf 'PREVIEW=running\\n'; else printf 'PREVIEW=stopped\\n'; fi"
       ].join('; ');
     case 'start-stream':
-      return "sudo -n /usr/bin/systemctl start 'biome-camera.service' || { printf 'Pi Control needs permission to start biome-camera.service. See the README sudoers setup.\n' >&2; exit 5; }; if systemctl is-active --quiet 'biome-camera.service'; then printf 'BioMe camera service started.\n'; else printf 'BioMe camera service did not become active.\n' >&2; exit 3; fi";
+      return "sudo -n /usr/bin/systemctl start 'biome-camera.service' || { printf 'Remote Control needs permission to start biome-camera.service. See the README sudoers setup.\n' >&2; exit 5; }; if systemctl is-active --quiet 'biome-camera.service'; then printf 'BioMe camera service started.\n'; else printf 'BioMe camera service did not become active.\n' >&2; exit 3; fi";
     case 'stop-stream':
-      return "sudo -n /usr/bin/systemctl stop 'biome-camera.service' || { printf 'Pi Control needs permission to stop biome-camera.service. See the README sudoers setup.\n' >&2; exit 5; }; printf 'BioMe camera service stopped.\n'";
+      return "sudo -n /usr/bin/systemctl stop 'biome-camera.service' || { printf 'Remote Control needs permission to stop biome-camera.service. See the README sudoers setup.\n' >&2; exit 5; }; printf 'BioMe camera service stopped.\n'";
     case 'start-preview':
       return [
         `mkdir -p '${runtimeDir}'`,
         "command -v gst-launch-1.0 >/dev/null || { printf 'GStreamer is not installed.\\n' >&2; exit 4; }",
-        "sudo -n true 2>/dev/null || { printf 'HDMI preview needs passwordless sudo for openvt. See Pi Control README.\\n' >&2; exit 5; }",
+        "sudo -n true 2>/dev/null || { printf 'HDMI preview needs passwordless sudo for openvt. See Remote Control README.\\n' >&2; exit 5; }",
         "pkill -x gst-launch-1.0 2>/dev/null || true",
         `nohup sudo -n openvt -s -- runuser -u '${settings.username}' -- gst-launch-1.0 -q souphttpsrc location='${loopbackStream}' is-live=true do-timestamp=true ! multipartdemux single-stream=true ! queue leaky=downstream max-size-buffers=1 max-size-bytes=0 max-size-time=0 ! identity sleep-time=100000 ! jpegdec idct-method=ifast ! videoconvert ! kmssink connector-id=${settings.hdmiConnectorId} force-modesetting=true sync=false > '${runtimeDir}/hdmi-preview.log' 2>&1 < /dev/null &`,
         "printf 'HDMI preview requested.\\n'"

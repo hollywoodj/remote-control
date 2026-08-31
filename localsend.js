@@ -140,7 +140,7 @@ async function ensureIdentity(stateDir) {
   }
 
   const generated = await Promise.resolve(selfsigned.generate(
-    [{ name: 'commonName', value: 'Pi Control LocalSend' }],
+    [{ name: 'commonName', value: 'Remote Control LocalSend' }],
     {
       algorithm: 'sha256',
       keySize: 2048,
@@ -549,7 +549,7 @@ class LocalSendService {
     const contentLength = req.headers['content-length'] == null ? null : Number(req.headers['content-length']);
     if (contentLength !== null && contentLength !== file.size) return jsonResponse(res, 400, { message: 'Declared size mismatch' });
     const inbox = path.resolve(this.settings.localSendInbox);
-    const tempDir = path.join(inbox, '.pi-control-incomplete');
+    const tempDir = path.join(inbox, '.remote-control-incomplete');
     await fsp.mkdir(tempDir, { recursive: true, mode: 0o700 });
     const tempPath = path.join(tempDir, `${crypto.randomUUID()}.part`);
     file.tempPath = tempPath;

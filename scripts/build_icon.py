@@ -25,5 +25,5 @@ def build_icon() -> Image.Image:
 if __name__ == "__main__":
     ASSETS.mkdir(parents=True, exist_ok=True)
     icon = build_icon()
-    icon.save(ASSETS / "pi-control.png")
-    icon.save(ASSETS / "pi-control.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    icon.save(ASSETS / "remote-control.png")
+    icon.save(ASSETS / "remote-control.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])

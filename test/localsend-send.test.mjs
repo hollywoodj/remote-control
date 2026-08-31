@@ -24,7 +24,7 @@ function settings(alias, inbox) {
 }
 
 test('sender pins the receiver certificate and uploads streamed file data end to end', async (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pi-control-send-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'remote-control-send-'));
   const receiverInbox = path.join(root, 'receiver-inbox');
   const sourcePath = path.join(root, 'source.txt');
   const content = Buffer.from('outbound data streamed through the LocalSend v2.2 sender');

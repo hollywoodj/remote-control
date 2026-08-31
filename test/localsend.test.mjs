@@ -127,7 +127,7 @@ test('PIN comparisons are timing-safe and rate limits expire', () => {
 });
 
 test('persists a stable certificate fingerprint', async (t) => {
-  const root = tempDirectory('pi-control-cert-');
+  const root = tempDirectory('remote-control-cert-');
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const first = await ensureIdentity(root);
   const second = await ensureIdentity(root);
@@ -139,7 +139,7 @@ test('persists a stable certificate fingerprint', async (t) => {
 });
 
 test('starts HTTPS and multicast on a test interface and streams a verified upload', async (t) => {
-  const root = tempDirectory('pi-control-transfer-');
+  const root = tempDirectory('remote-control-transfer-');
   const inbox = path.join(root, 'inbox');
   const events = [];
   const service = new LocalSendService({
@@ -189,7 +189,7 @@ test('starts HTTPS and multicast on a test interface and streams a verified uplo
 });
 
 test('checksum mismatch, token expiry, and cancellation leave no destination file', async (t) => {
-  const root = tempDirectory('pi-control-failures-');
+  const root = tempDirectory('remote-control-failures-');
   const inbox = path.join(root, 'inbox');
   const service = new LocalSendService({
     stateDir: path.join(root, 'state'), port: 0, allowLoopback: true,

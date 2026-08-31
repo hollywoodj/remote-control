@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: http: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Pi Control</title>
+  <title>Remote Control</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="prompt-mark">&gt;_</span>
-        <span>PI CONTROL</span>
+        <span>REMOTE CONTROL</span>
       </div>
       <div class="connection" id="connectionState">
         <span class="status-dot unknown"></span>
@@ -24,7 +24,7 @@
       </div>
     </header>
 
-    <aside class="sidebar" aria-label="Pi Control sections">
+    <aside class="sidebar" aria-label="Remote Control sections">
       <button class="nav-item active" data-page="overview"><span>01</span> OVERVIEW</button>
       <button class="nav-item" data-page="terminal"><span>02</span> TERMINAL</button>
       <button class="nav-item" data-page="camera"><span>03</span> CAMERA</button>
@@ -41,7 +41,7 @@
       <section class="page active" data-page-panel="overview">
         <div class="page-heading">
           <div><p class="eyebrow">REMOTE NODE</p><h1 id="overviewHost">jamespi</h1></div>
-          <span class="command-hint">$ pi-control status</span>
+          <span class="command-hint">$ remote-control status</span>
         </div>
 
         <div class="stat-grid">
@@ -75,10 +75,10 @@
       <section class="page" data-page-panel="terminal">
         <div class="page-heading"><div><p class="eyebrow">INTERACTIVE ACCESS</p><h1>Terminal</h1></div><span class="command-hint">ssh <span id="terminalTarget">james@192.168.1.194</span></span></div>
         <article class="terminal-card">
-          <div class="terminal-toolbar"><span>PI CONTROL SESSION</span><span>WINDOWS OPENSSH</span></div>
+          <div class="terminal-toolbar"><span>REMOTE CONTROL SESSION</span><span>WINDOWS OPENSSH</span></div>
           <div class="terminal-body">
             <p><span class="terminal-green">james@windows</span>:<span class="terminal-blue">~</span>$ ssh <span id="terminalCommandTarget">james@192.168.1.194</span></p>
-            <p class="terminal-muted">Pi Control opens a real interactive SSH session in Windows Terminal. Passwords and private keys are never stored by this app.</p>
+            <p class="terminal-muted">Remote Control opens a real interactive SSH session in Windows Terminal. Passwords and private keys are never stored by this app.</p>
             <p><span class="terminal-green">ready</span> — press the button below to connect.</p>
             <span class="cursor"></span>
           </div>
@@ -145,7 +145,7 @@
       </section>
 
       <section class="page" data-page-panel="system">
-        <div class="page-heading"><div><p class="eyebrow">CONNECTION PROFILE</p><h1>System</h1></div><span class="command-hint">%APPDATA% / PI CONTROL</span></div>
+        <div class="page-heading"><div><p class="eyebrow">CONNECTION PROFILE</p><h1>System</h1></div><span class="command-hint">%APPDATA% / REMOTE CONTROL</span></div>
         <form class="settings-form" id="settingsForm">
           <label>PI NAME<input name="hostLabel" autocomplete="off" required></label>
           <label>HOST / IP<input name="host" autocomplete="off" required></label>
@@ -173,13 +173,13 @@
           <label>NAME CONFLICT<select name="localSendConflictPolicy"><option value="rename">KEEP BOTH (RENAME)</option><option value="reject">REJECT EXISTING</option></select></label>
           <div class="form-actions"><button class="button primary" type="submit">SAVE PROFILE</button><span id="settingsMessage"></span></div>
         </form>
-        <p class="security-note"><b>AUTHENTICATION:</b> Pi Control uses Windows OpenSSH. It does not save your Pi password or private key.</p>
+        <p class="security-note"><b>AUTHENTICATION:</b> Remote Control uses Windows OpenSSH. It does not save your Pi password or private key.</p>
       </section>
     </main>
 
     <section class="activity-log" aria-label="Activity log">
       <div class="log-header"><span>ACTIVITY</span><button id="clearLog">CLEAR</button></div>
-      <div class="log-lines" id="logLines"><p><time>--:--:--</time><span>Pi Control ready.</span></p></div>
+      <div class="log-lines" id="logLines"><p><time>--:--:--</time><span>Remote Control ready.</span></p></div>
     </section>
   </div>
   <script src="renderer.js"></script>

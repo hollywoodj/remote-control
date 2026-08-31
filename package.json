@@ -1,5 +1,5 @@
 {
-  "name": "pi-control",
+  "name": "remote-control",
   "version": "1.0.1",
   "description": "A small terminal-style control panel for a Raspberry Pi",
   "main": "main.js",

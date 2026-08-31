@@ -11,7 +11,7 @@ function reply(channel, value) {
   ipcMain.handle(channel, async () => typeof value === 'function' ? value() : value);
 }
 
-app.setPath('userData', path.join(os.tmpdir(), `pi-control-ui-smoke-${process.pid}`));
+app.setPath('userData', path.join(os.tmpdir(), `remote-control-ui-smoke-${process.pid}`));
 
 app.whenReady().then(async () => {
   const settings = {
@@ -19,7 +19,7 @@ app.whenReady().then(async () => {
       localSendEnabled: true,
       localSendReceive: true,
       localSendAlias: 'UI Smoke Test',
-      localSendInbox: path.join(os.tmpdir(), 'Pi Control Inbox')
+      localSendInbox: path.join(os.tmpdir(), 'Remote Control Inbox')
     })
   };
   reply('settings:get', settings);

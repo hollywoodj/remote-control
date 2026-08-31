@@ -1,5 +1,5 @@
-appId: dev.james.picontrol
-productName: Pi Control
+appId: dev.james.remotecontrol
+productName: Remote Control
 electronVersion: 43.4.1
 asar: true
 directories:
@@ -18,12 +18,12 @@ files:
 win:
   target:
     - nsis
-  icon: assets/pi-control.ico
-  artifactName: Pi-Control-Setup-${version}.${ext}
+  icon: assets/remote-control.ico
+  artifactName: Remote-Control-Setup-${version}.${ext}
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Pi Control
+  shortcutName: Remote Control
 
