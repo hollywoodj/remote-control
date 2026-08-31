@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: http: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Pi Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="prompt-mark">&gt;_</span>
+        <span>PI CONTROL</span>
+      </div>
+      <div class="connection" id="connectionState">
+        <span class="status-dot unknown"></span>
+        <span>NOT CHECKED</span>
+      </div>
+      <div class="top-actions">
+        <button class="button quiet" id="refreshStatus">REFRESH</button>
+        <button class="button primary" id="openTerminalTop">OPEN TERMINAL</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Pi Control sections">
+      <button class="nav-item active" data-page="overview"><span>01</span> OVERVIEW</button>
+      <button class="nav-item" data-page="terminal"><span>02</span> TERMINAL</button>
+      <button class="nav-item" data-page="camera"><span>03</span> CAMERA</button>
+      <button class="nav-item" data-page="services"><span>04</span> SERVICES</button>
+      <button class="nav-item" data-page="files"><span>05</span> FILES</button>
+      <button class="nav-item" data-page="system"><span>06</span> SYSTEM</button>
+      <div class="sidebar-foot">
+        <span id="sidebarTarget">james@192.168.1.194</span>
+        <span>SSH / PORT 22</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="page active" data-page-panel="overview">
+        <div class="page-heading">
+          <div><p class="eyebrow">REMOTE NODE</p><h1 id="overviewHost">jamespi</h1></div>
+          <span class="command-hint">$ pi-control status</span>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><span>HOST</span><strong id="statHost">—</strong></article>
+          <article class="stat-card"><span>UPTIME</span><strong id="statUptime">—</strong></article>
+          <article class="stat-card"><span>TEMPERATURE</span><strong id="statTemp">—</strong></article>
+          <article class="stat-card"><span>ROOT DISK</span><strong id="statDisk">—</strong></article>
+        </div>
+
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-title"><h2>QUICK ACTIONS</h2><span>SSH</span></div>
+            <div class="action-list">
+              <button class="action-row" id="overviewTerminal"><span><b>OPEN TERMINAL</b><small>Interactive SSH in Windows Terminal</small></span><kbd>↗</kbd></button>
+              <button class="action-row" data-action="start-stream"><span><b>START CAMERA STREAM</b><small>Start biome-camera.service on the Pi</small></span><kbd>RUN</kbd></button>
+              <button class="action-row" data-action="start-preview"><span><b>SHOW ON PI HDMI</b><small>Request the physical monitor preview</small></span><kbd>RUN</kbd></button>
+              <button class="action-row" id="openPiConnect"><span><b>RASPBERRY PI CONNECT</b><small>Open the browser remote-desktop portal</small></span><kbd>↗</kbd></button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title"><h2>SERVICE STATE</h2><span>LIVE</span></div>
+            <div class="service-state"><span>MJPG STREAM</span><strong id="streamState" class="state unknown">UNKNOWN</strong></div>
+            <div class="service-state"><span>HDMI PREVIEW</span><strong id="previewState" class="state unknown">UNKNOWN</strong></div>
+            <div class="service-state"><span>CAMERA DEVICE</span><strong id="cameraDeviceState">/dev/video0</strong></div>
+            <p class="panel-note">Status and service controls use SSH key authentication. The camera view loads directly from the Pi's MJPEG endpoint.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="terminal">
+        <div class="page-heading"><div><p class="eyebrow">INTERACTIVE ACCESS</p><h1>Terminal</h1></div><span class="command-hint">ssh <span id="terminalTarget">james@192.168.1.194</span></span></div>
+        <article class="terminal-card">
+          <div class="terminal-toolbar"><span>PI CONTROL SESSION</span><span>WINDOWS OPENSSH</span></div>
+          <div class="terminal-body">
+            <p><span class="terminal-green">james@windows</span>:<span class="terminal-blue">~</span>$ ssh <span id="terminalCommandTarget">james@192.168.1.194</span></p>
+            <p class="terminal-muted">Pi Control opens a real interactive SSH session in Windows Terminal. Passwords and private keys are never stored by this app.</p>
+            <p><span class="terminal-green">ready</span> — press the button below to connect.</p>
+            <span class="cursor"></span>
+          </div>
+          <div class="terminal-footer"><button class="button primary large" id="openTerminalPage">OPEN SSH TERMINAL</button></div>
+        </article>
+      </section>
+
+      <section class="page" data-page-panel="camera">
+        <div class="page-heading"><div><p class="eyebrow">USB CAMERA</p><h1>Camera</h1></div><span class="command-hint" id="cameraEndpoint">http://192.168.1.194:8080</span></div>
+        <div class="camera-layout">
+          <article class="camera-stage">
+            <div class="camera-toolbar"><span>LIVE MJPEG</span><span id="feedLabel">FEED HIDDEN</span></div>
+            <div class="camera-frame" id="cameraFrame">
+              <img id="cameraFeed" alt="Live Raspberry Pi camera stream">
+              <div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-glyph">◉</span><b>CAMERA VIEW READY</b><small>Start the stream, then load the live view.</small></div>
+            </div>
+            <div class="camera-controls">
+              <button class="button primary" id="loadFeed">LOAD LIVE VIEW</button>
+              <button class="button quiet" id="hideFeed">HIDE VIEW</button>
+              <button class="button quiet" id="openCameraBrowser">OPEN IN BROWSER ↗</button>
+            </div>
+          </article>
+          <article class="panel camera-actions">
+            <div class="panel-title"><h2>STREAM CONTROL</h2><span>/DEV/VIDEO0</span></div>
+            <button class="button full primary" data-action="start-stream">START BIOME SERVICE</button>
+            <button class="button full danger" data-action="stop-stream">STOP MJPG STREAM</button>
+            <div class="divider"></div>
+            <div class="panel-title"><h2>PI DISPLAY</h2><span>HDMI-A-1</span></div>
+            <button class="button full" data-action="start-preview">SHOW ON HDMI</button>
+            <button class="button full danger" data-action="stop-preview">STOP HDMI VIEW</button>
+            <p class="panel-note warning">The HDMI command needs the Pi helper setup described in the README. If playback freezes, use Stop HDMI View and inspect the activity log.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="services">
+        <div class="page-heading"><div><p class="eyebrow">PROCESS CONTROL</p><h1>Services</h1></div><span class="command-hint">pgrep / pkill</span></div>
+        <article class="panel service-panel">
+          <div class="service-row"><div><b>BioMe camera service</b><small>systemd → USB camera → HTTP MJPEG stream</small></div><span id="serviceStreamState" class="state unknown">UNKNOWN</span><div><button class="button small" data-action="start-stream">START</button><button class="button small danger" data-action="stop-stream">STOP</button></div></div>
+          <div class="service-row"><div><b>HDMI preview</b><small>MJPEG stream → local KMS display</small></div><span id="servicePreviewState" class="state unknown">UNKNOWN</span><div><button class="button small" data-action="start-preview">START</button><button class="button small danger" data-action="stop-preview">STOP</button></div></div>
+        </article>
+      </section>
+
+      <section class="page" data-page-panel="files">
+        <div class="page-heading"><div><p class="eyebrow">LOCAL LAN TRANSFER</p><h1>Files</h1></div><span class="command-hint" id="localSendState">LOCALSEND DISABLED</span></div>
+        <div class="files-layout">
+          <article class="panel transfer-panel">
+            <div class="panel-title"><h2>NEARBY LOCALSEND DEVICES</h2><button class="button small quiet" id="refreshDevices">ANNOUNCE</button></div>
+            <div class="device-list" id="nearbyDevices"><p class="empty-copy">Enable LocalSend in System settings to discover devices.</p></div>
+          </article>
+          <article class="panel transfer-panel">
+            <div class="panel-title"><h2>SEND FILES</h2><span>HTTPS / PINNED TLS</span></div>
+            <label class="transfer-label">DESTINATION<select id="nearbyDeviceSelect"><option value="">No device selected</option></select></label>
+            <div class="picker-row"><button class="button" id="chooseLocalSendFiles">CHOOSE FILES</button><span id="selectedFileSummary">No files selected</span></div>
+            <label class="transfer-label">RECEIVER PIN (IF REQUIRED)<input id="outgoingPin" type="password" inputmode="numeric" autocomplete="off" maxlength="10"></label>
+            <button class="button primary full" id="sendLocalSendFiles" disabled>SEND</button>
+            <div class="progress-block hidden" id="sendProgressBlock"><div><span id="sendProgressLabel">Preparing…</span><span id="sendProgressValue">0%</span></div><progress id="sendProgress" max="100" value="0"></progress><button class="button small danger" id="cancelSend">CANCEL</button></div>
+          </article>
+        </div>
+        <article class="panel incoming-panel">
+          <div class="panel-title"><h2>INCOMING TRANSFERS</h2><span>APPROVAL REQUIRED BY DEFAULT</span></div>
+          <div id="incomingTransfers"><p class="empty-copy">No transfer is waiting for approval.</p></div>
+        </article>
+      </section>
+
+      <section class="page" data-page-panel="system">
+        <div class="page-heading"><div><p class="eyebrow">CONNECTION PROFILE</p><h1>System</h1></div><span class="command-hint">%APPDATA% / PI CONTROL</span></div>
+        <form class="settings-form" id="settingsForm">
+          <label>PI NAME<input name="hostLabel" autocomplete="off" required></label>
+          <label>HOST / IP<input name="host" autocomplete="off" required></label>
+          <label>USERNAME<input name="username" autocomplete="username" required></label>
+          <label>SSH PORT<input name="sshPort" type="number" min="1" max="65535" required></label>
+          <label>CAMERA DEVICE<input name="cameraDevice" autocomplete="off" required></label>
+          <label>STREAM PORT<input name="streamPort" type="number" min="1" max="65535" required></label>
+          <label>WIDTH<input name="cameraWidth" type="number" min="160" max="7680" required></label>
+          <label>HEIGHT<input name="cameraHeight" type="number" min="120" max="4320" required></label>
+          <label>FPS<input name="cameraFps" type="number" min="1" max="240" required></label>
+          <label>HDMI CONNECTOR<input name="hdmiConnector" autocomplete="off" required></label>
+          <label>HDMI CONNECTOR ID<input name="hdmiConnectorId" type="number" min="1" max="9999" required></label>
+          <fieldset class="settings-group">
+            <legend>LOCALSEND SERVICE</legend>
+            <label class="check-label"><input name="localSendEnabled" type="checkbox"> ENABLE ON PRIVATE LAN</label>
+            <label class="check-label"><input name="localSendReceive" type="checkbox"> RECEIVE FILES</label>
+            <label class="check-label"><input name="localSendAutoAccept" type="checkbox"> AUTO-ACCEPT (LESS SAFE)</label>
+          </fieldset>
+          <label>LOCALSEND ALIAS<input name="localSendAlias" maxlength="80" autocomplete="off"></label>
+          <label>OPTIONAL RECEIVE PIN<input name="localSendPin" type="password" inputmode="numeric" pattern="[0-9]{4,10}" maxlength="10" autocomplete="new-password"></label>
+          <label>INBOX FOLDER<input name="localSendInbox" maxlength="1024" autocomplete="off"></label>
+          <label>LAN INTERFACE IPS<input name="localSendInterfaces" placeholder="blank = all private LAN interfaces" autocomplete="off"></label>
+          <label>MAX FILE (MIB)<input name="localSendMaxFileMiB" type="number" min="1" max="1048576"></label>
+          <label>MAX SESSION (MIB)<input name="localSendMaxSessionMiB" type="number" min="1" max="1048576"></label>
+          <label>NAME CONFLICT<select name="localSendConflictPolicy"><option value="rename">KEEP BOTH (RENAME)</option><option value="reject">REJECT EXISTING</option></select></label>
+          <div class="form-actions"><button class="button primary" type="submit">SAVE PROFILE</button><span id="settingsMessage"></span></div>
+        </form>
+        <p class="security-note"><b>AUTHENTICATION:</b> Pi Control uses Windows OpenSSH. It does not save your Pi password or private key.</p>
+      </section>
+    </main>
+
+    <section class="activity-log" aria-label="Activity log">
+      <div class="log-header"><span>ACTIVITY</span><button id="clearLog">CLEAR</button></div>
+      <div class="log-lines" id="logLines"><p><time>--:--:--</time><span>Pi Control ready.</span></p></div>
+    </section>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
+

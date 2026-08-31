@@ -1,0 +1,29 @@
+appId: dev.james.picontrol
+productName: Pi Control
+electronVersion: 43.4.1
+asar: true
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - package.json
+  - main.js
+  - core.js
+  - localsend.js
+  - preload.js
+  - renderer.js
+  - index.html
+  - styles.css
+  - assets/**
+win:
+  target:
+    - nsis
+  icon: assets/pi-control.ico
+  artifactName: Pi-Control-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Pi Control
+
